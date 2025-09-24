@@ -23,7 +23,7 @@ VisionAid sử dụng công nghệ AI tiên tiến để biến hình ảnh thà
 
 ### Yêu cầu
 ```bash
-pip install requests google-generativeai
+pip install -r requirements.txt
 ```
 
 ### Dependencies

@@ -2,7 +2,7 @@
 
 # Environment variables (contains sensitive API keys)
 .env
-
+venv/
 # Python
 __pycache__/
 *.py[cod]

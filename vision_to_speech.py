@@ -40,15 +40,15 @@ class VTS:
         
         # Default prompt giống như trong EXE.ipynb
         self.prompt = """
-Bạn là trợ lý hỗ trợ người khiếm thị.
-Hãy phân loại ảnh thành một trong hai loại:
-- [Tài liệu]: Nếu bức ảnh là tài liệu/trang giấy → OCR toàn bộ nội dung và format lại nội dung đó cho hoàn chỉnh, chỉnh chu và ngăn nắp, không tóm tắt.
-- [Ngữ cảnh]: Nếu bức ảnh là cảnh vật/bối cảnh → chỉ cần miêu tả tóm tắt tổng thể.
-Trả kết quả theo format:
-Thể loại: [Tài liệu hoặc Ngữ cảnh]
-Nội dung: <nội dung tương ứng>
-"""
-    
+            Bạn là trợ lý hỗ trợ người khiếm thị.
+            Hãy phân loại ảnh thành một trong hai loại:
+            - [Tài liệu]: Nếu bức ảnh là tài liệu/trang giấy → OCR toàn bộ nội dung và format lại nội dung đó cho hoàn chỉnh, chỉnh chu và ngăn nắp, không tóm tắt.
+            - [Ngữ cảnh]: Nếu bức ảnh là cảnh vật/bối cảnh → chỉ cần miêu tả tóm tắt tổng thể.
+            Trả kết quả theo format:
+            Thể loại: [Tài liệu hoặc Ngữ cảnh]
+            Nội dung: <nội dung tương ứng>
+        """
+            
     def convert(self, image_path: str, output_wav_path: str, wait_time: int = 10) -> Dict[str, Any]:
         """
         Convert image to speech WAV file
