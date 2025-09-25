@@ -108,6 +108,15 @@ async def home():
     """Serve the main HTML page"""
     return FileResponse("index.html")
 
+@app.get("/favicon.ico")
+async def favicon():
+    """Serve favicon"""
+    favicon_path = STATIC_DIR / "favicon.ico"
+    if favicon_path.exists():
+        return FileResponse(favicon_path)
+    else:
+        raise HTTPException(status_code=404, detail="Favicon not found")
+
 @app.post("/upload", response_model=ConversionResponse)
 async def upload_image(
     background_tasks: BackgroundTasks,

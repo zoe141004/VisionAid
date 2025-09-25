@@ -90,6 +90,17 @@ class VTS:
             # Step 2: Convert text to speech with FPT.AI
             print("🔊 Converting to speech...")
             
+            # Process text for TTS: skip first 2 lines
+            text_lines = text_result.split('\n')
+            if len(text_lines) > 2:
+                # Skip first 2 lines (Thể loại and empty line typically)
+                tts_text = '\n'.join(text_lines[2:]).strip()
+            else:
+                # If less than 2 lines, use original text
+                tts_text = text_result
+            
+            print(f"🎯 Text for TTS (skipped first 2 lines): {tts_text[:100]}...")
+            
             url = "https://api.fpt.ai/hmi/tts/v5"
             headers = {
                 "api-key": self.fpt_api_key,
@@ -97,8 +108,8 @@ class VTS:
                 "voice": self.voice
             }
             
-            # Send TTS request
-            tts_response = requests.post(url, data=text_result.encode("utf-8"), headers=headers)
+            # Send TTS request with processed text
+            tts_response = requests.post(url, data=tts_text.encode("utf-8"), headers=headers)
             
             if tts_response.status_code != 200:
                 return {
