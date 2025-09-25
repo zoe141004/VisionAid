@@ -90,16 +90,10 @@ class VTS:
             # Step 2: Convert text to speech with FPT.AI
             print("🔊 Converting to speech...")
             
-            # Process text for TTS: skip first 2 lines
-            text_lines = text_result.split('\n')
-            if len(text_lines) > 2:
-                # Skip first 2 lines (Thể loại and empty line typically)
-                tts_text = '\n'.join(text_lines[2:]).strip()
-            else:
-                # If less than 2 lines, use original text
-                tts_text = text_result
+            # Process text for TTS: extract content after "Nội dung:" or use smart parsing
+            tts_text = self._extract_content_for_tts(text_result)
             
-            print(f"🎯 Text for TTS (skipped first 2 lines): {tts_text[:100]}...")
+            print(f"🎯 Text for TTS: {tts_text[:100]}...")
             
             url = "https://api.fpt.ai/hmi/tts/v5"
             headers = {
@@ -183,6 +177,51 @@ class VTS:
     def set_prompt(self, prompt: str):
         """Change analysis prompt"""
         self.prompt = prompt
+    
+    def _extract_content_for_tts(self, text_result: str) -> str:
+        """
+        Extract content for TTS from Gemini output
+        Handles different formats for document and context types
+        
+        Args:
+            text_result (str): Raw text from Gemini
+            
+        Returns:
+            str: Processed text for TTS
+        """
+        # Look for "Nội dung:" marker
+        if "Nội dung:" in text_result:
+            # Split by "Nội dung:" and take everything after it
+            parts = text_result.split("Nội dung:", 1)
+            if len(parts) > 1:
+                content = parts[1].strip()
+                return content
+        
+        # Look for "Content:" marker (in case of English output)
+        if "Content:" in text_result:
+            parts = text_result.split("Content:", 1)
+            if len(parts) > 1:
+                content = parts[1].strip()
+                return content
+        
+        # Fallback: Skip lines that contain "Thể loại:" or "Category:"
+        lines = text_result.split('\n')
+        processed_lines = []
+        
+        skip_patterns = ["Thể loại:", "Category:", "Type:"]
+        
+        for line in lines:
+            line = line.strip()
+            # Skip empty lines and lines containing category markers
+            if line and not any(pattern in line for pattern in skip_patterns):
+                processed_lines.append(line)
+        
+        # If we have processed lines, join them
+        if processed_lines:
+            return '\n'.join(processed_lines)
+        
+        # Last resort: return original text
+        return text_result
 
 
 # Example usage:
